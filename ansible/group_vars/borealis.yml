@@ -1,0 +1,31 @@
+---
+# Variables communes à tous les serveurs Borealis
+borealis_timezone: Europe/Paris
+borealis_admin_network: 192.168.56.0/24
+borealis_ssh_port: 22
+
+borealis_packages:
+  - sudo
+  - curl
+  - vim
+  - htop
+  - ufw
+  - fail2ban
+  - unattended-upgrades
+
+# Chapitre 2 reproduit en code : groupes, comptes et espaces de travail
+borealis_groups:
+  - borealis-admin
+  - borealis-dev
+  - borealis-web
+
+borealis_users:
+  - { name: alex,  groups: [borealis-admin, sudo] }
+  - { name: dev01, groups: [borealis-dev] }
+  - { name: web01, groups: [borealis-web] }
+
+borealis_dirs:
+  - { path: /srv/borealis/dev,    group: borealis-dev,   mode: "2770" }
+  - { path: /srv/borealis/web,    group: borealis-web,   mode: "2770" }
+  - { path: /srv/borealis/backup, group: borealis-admin, mode: "2770" }
+  - { path: /srv/borealis/shared, group: root,           mode: "2775" }

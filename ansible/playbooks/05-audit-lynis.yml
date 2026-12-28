@@ -1,0 +1,31 @@
+---
+# Chapitre 9 : audit de sécurité avec Lynis, rapport rapatrié sur BOREALIS-CTL
+- name: Audit Lynis
+  hosts: borealis
+  tasks:
+    - name: Installer Lynis
+      ansible.builtin.apt:
+        name: lynis
+        state: present
+
+    - name: Lancer l'audit (non interactif)
+      ansible.builtin.command: lynis audit system --quick --no-colors
+      register: lynis_run
+      changed_when: false
+
+    - name: Lire l'indice de durcissement
+      ansible.builtin.shell: set -o pipefail && grep '^hardening_index=' /var/log/lynis-report.dat | cut -d= -f2
+      args:
+        executable: /bin/bash
+      register: lynis_index
+      changed_when: false
+
+    - name: Afficher l'indice
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} : indice de durcissement Lynis = {{ lynis_index.stdout }}/100"
+
+    - name: Rapatrier le rapport sur le serveur de contrôle
+      ansible.builtin.fetch:
+        src: /var/log/lynis-report.dat
+        dest: "{{ playbook_dir }}/../../docs/audits/{{ inventory_hostname }}-lynis-report.dat"
+        flat: true

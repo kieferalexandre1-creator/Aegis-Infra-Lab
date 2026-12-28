@@ -1,1207 +1,529 @@
-# Aegis-Infra-Lab - Infrastructure d'Entreprise Sécurisée 
-### Alexandre KIEFER
-**Administrateur Systèmes, Réseaux & Cybersécurité**  
-📍 Savigny-sur-Orge, Île-de-France  
-🔗 [LinkedIn](https://www.linkedin.com/in/alexandre-kiefer-847334282/) | 🐙 [GitHub](https://github.com/kieferalexandre1-creator) | ✉️ kiefer.alexandre1@gmail.com
+# Aegis Infra Lab · Infrastructure d'entreprise sécurisée
 
-[![Statut](https://img.shields.io/badge/Statut-Terminé-brightgreen)](#)
-[![Environnement](https://img.shields.io/badge/Environnement-VirtualBox-blue)](#)
+**Alexandre Kiefer** · Technicien support, systèmes & réseaux, orienté cybersécurité
+📍 Savigny-sur-Orge, Île-de-France · 🔗 [Portfolio](https://kieferalexandre1-creator.github.io/) · [LinkedIn](https://www.linkedin.com/in/alexandre-kiefer-847334282/) · [GitHub](https://github.com/kieferalexandre1-creator)
 
-## 📄 CV
+[![Qualité du code](https://github.com/kieferalexandre1-creator/Aegis-Infra-Lab/actions/workflows/qualite.yml/badge.svg)](https://github.com/kieferalexandre1-creator/Aegis-Infra-Lab/actions/workflows/qualite.yml)
+![Statut](https://img.shields.io/badge/V1-Terminée-3dff9a)
+![VirtualBox](https://img.shields.io/badge/VirtualBox-5%20VM-183A61?logo=virtualbox&logoColor=white)
+![Windows Server](https://img.shields.io/badge/Windows%20Server-2022-0078D4?logo=windows&logoColor=white)
+![Debian](https://img.shields.io/badge/Debian-12-A81D33?logo=debian&logoColor=white)
+![OPNsense](https://img.shields.io/badge/OPNsense-pare--feu-D94F00?logo=opnsense&logoColor=white)
+![Zabbix](https://img.shields.io/badge/Zabbix-7.4-CC2936)
 
-Mon CV est disponible ici : 
-
-[Accéder à mon dossier de candidature](https://drive.google.com/drive/folders/1oWsbNc7SqeIi7sD4AIL0xSP9bl1ns_SC?usp=drive_link)
-
-## À propos de moi
-
-Je suis diplômé d’un Titre Professionnel Technicien Informatique (2024) et d’un Bachelor Administrateur d’Infrastructures Sécurisées (2025). Je souhaite aujourd’hui poursuivre mon parcours avec un Mastère Expert Cybersécurité en alternance, sur une durée de deux ans, avec un rythme d’une semaine en formation et de trois semaines en entreprise.
-
-J’ai commencé mon parcours professionnel par un stage de trois mois chez Kertios, principalement consacré au support informatique et à l’administration systèmes et réseaux. J’ai ensuite réalisé environ un an d’alternance chez CESAM SEED en tant qu’Administrateur Systèmes, Réseaux & Cybersécurité.
-
-Ces expériences m’ont permis de développer des compétences en environnements Windows et Linux, virtualisation VMware ESXi/vCenter, administration réseau, sauvegarde, supervision, gestion des comptes et des droits d’accès, ainsi qu’en sécurisation des infrastructures.
-
-Je recherche actuellement une alternance dans les domaines de l’administration systèmes et réseaux, de l’ingénierie des infrastructures IT ou de la cybersécurité, afin de mettre à profit mes compétences, de participer à des projets techniques et de continuer à progresser dans ces domaines.
-
-En parallèle, je développe Aegis Infra Lab, un laboratoire personnel conçu pour reproduire progressivement une infrastructure d’entreprise virtualisée et sécurisée. Ce projet me permet de continuer à pratiquer, d’expérimenter différentes technologies et de documenter les configurations et les tests réalisés.
-
-## Expérience professionnelle
-
-≈ 1 an – Administrateur Systèmes, Réseaux & Cybersécurité
-Alternance – CESAM SEED
-
-3 mois – Technicien Informatique
-Stage – Kertios
-
-## Formation
-
-Mastère Expert Cybersécurité – Alternance recherchée
-Parcours sur 2 ans – Rythme : 1 semaine en formation / 3 semaines en entreprise
-
-2025 – Bachelor Administrateur d’Infrastructures Sécurisées
-Niveau 6 – Bac +3
-
-2024 – Titre Professionnel Technicien Informatique
-Niveau 5 – Bac +2
-
-
-## Certifications obtenues
-
-- **Cisco — Network Technician Career Path**
-- **AWS — Cloud Security Foundations**
-- **Cisco — Junior Cybersecurity Analyst Career Path**
-
---
-
-# Aegis Infra Lab
-
-## Présentation du projet
-
-Aegis Infra Lab est un projet personnel que j’ai créé pour mettre en pratique mes compétences en administration systèmes, réseaux et cybersécurité dans un environnement proche de celui d’une PME.
-
-L’objectif est de construire progressivement une infrastructure complète et entièrement virtualisée afin de pouvoir installer, configurer, sécuriser, superviser et tester différents services sans dépendre d’un environnement de production.
-
-Le laboratoire s’appuie principalement sur **VirtualBox, OPNsense, Windows Server 2022 et Debian 12**, avec l’intégration progressive de solutions de supervision, sauvegarde, automatisation et sécurité.
-
-Chaque composant est installé, configuré, testé puis documenté avant de passer à l’étape suivante. Cette approche me permet de mieux comprendre le fonctionnement de l’infrastructure tout en conservant une trace claire des choix techniques et des résultats obtenus.
+> [!NOTE]
+> **Aegis** reproduit l'infrastructure d'une PME, entièrement virtualisée : pare-feu OPNsense, Active Directory, DNS, DHCP, GPO, serveur web NGINX en HTTPS avec autorité de certification interne, supervision Zabbix et sauvegarde testée.
+> Chaque brique est installée, configurée, **testée** puis documentée, captures à l'appui.
+> La suite (automatisation Linux, Ansible, Docker, tests automatisés) est dans [Borealis Linux Lab](https://github.com/kieferalexandre1-creator/Borealis-Linux-Lab).
 
 ---
 
-## Objectifs du Lab
+## En bref
 
-Aegis Infra Lab a pour objectif de reproduire progressivement une infrastructure informatique d’entreprise cohérente, sécurisée et documentée.
+| | |
+|---|---|
+| **Machines** | 5 VM : OPNsense, Windows Server 2022, Debian 12 (NGINX), Zabbix, poste Windows |
+| **Domaine** | `aegis.local` · OU, groupes par service, comptes créés par script PowerShell |
+| **Réseau** | `192.168.56.0/24` derrière OPNsense · DNS et DHCP sur le contrôleur de domaine |
+| **Sécurité** | Filtrage par alias et journalisation, GPO, HTTPS TLS 1.3, zone d'administration authentifiée |
+| **Exploitation** | Supervision Zabbix (3 hôtes), sauvegarde et restauration testées, 5 incidents résolus et documentés |
 
-Le projet me permet notamment de :
+**Documents** : [Architecture](docs/architecture.md) · [Règles de pare-feu](docs/regles-pare-feu.md) · [Incidents](docs/incidents.md) · [Procédures](docs/procedures/) · [Bilan](docs/BILAN.md)
+
+---
+
+## Sommaire
+
+1. [Objectifs](#objectifs)
+2. [Architecture](#architecture)
+3. [OPNsense · pare-feu et filtrage](#opnsense--pare-feu-et-filtrage)
+4. [Windows Server 2022 et Active Directory](#windows-server-2022-et-active-directory)
+5. [DNS et DHCP](#dns-et-dhcp)
+6. [Poste client et GPO](#poste-client-et-gpo)
+7. [Sauvegarde et restauration](#sauvegarde-et-restauration)
+8. [Debian 12 et portail NGINX](#debian-12-et-portail-nginx)
+9. [HTTPS et autorité de certification interne](#https-et-autorité-de-certification-interne)
+10. [Supervision avec Zabbix](#supervision-avec-zabbix)
+11. [Tests et validations](#tests-et-validations)
+12. [Incidents résolus](#incidents-résolus)
+13. [Compétences mises en pratique](#compétences-mises-en-pratique)
+14. [Contenu du dépôt](#contenu-du-dépôt)
+15. [Évolutions et conclusion](#évolutions-et-conclusion)
+
+---
+
+## Objectifs
+
+Reproduire progressivement une infrastructure d'entreprise cohérente, sécurisée et documentée, pour :
 
 - administrer des environnements **Windows et Linux** ;
-- déployer et gérer un **Active Directory** ;
-- administrer les **utilisateurs, groupes et droits d’accès** ;
-- configurer les services **DNS et DHCP** ;
-- intégrer des postes clients au domaine ;
-- appliquer et tester des **GPO** ;
-- segmenter les réseaux et contrôler les flux avec **OPNsense** ;
-- sécuriser les communications entre les différentes zones ;
-- mettre en place des services Linux avec **Debian** et **NGINX** ;
-- superviser les systèmes et services avec **Zabbix** ;
-- mettre en place une stratégie de **sauvegarde et de restauration** ;
-- automatiser certaines tâches avec **PowerShell** et **Bash** ;
-- centraliser et analyser progressivement les journaux système ;
-- documenter chaque configuration, test et résultat obtenu.
+- déployer et gérer **Active Directory** : utilisateurs, groupes, droits, **GPO** ;
+- configurer **DNS** et **DHCP**, intégrer des postes au domaine ;
+- segmenter le réseau et contrôler les flux avec **OPNsense** ;
+- publier un service web **NGINX** en **HTTPS** ;
+- superviser systèmes et services avec **Zabbix** ;
+- mettre en place une **sauvegarde** et vérifier la **restauration** ;
+- automatiser avec **PowerShell** et **Bash** ;
+- documenter chaque configuration, test et résultat.
 
-L’objectif n’est pas uniquement d’installer des technologies, mais de comprendre leur rôle dans une infrastructure, de les faire fonctionner ensemble et de vérifier leur bon fonctionnement à travers des tests concrets.
+L'objectif n'est pas d'empiler des technologies, mais de comprendre leur rôle, de les faire fonctionner **ensemble** et de le prouver par des tests.
 
 ---
 
-## Environnement technique & choix technologiques
+## Architecture
 
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/2d3db288-8ff5-40bb-ac7e-0c61f2e93d9b" />
+### Environnement technique
 
+<img width="1536" height="1024" alt="Environnement technique et choix technologiques" src="https://github.com/user-attachments/assets/2d3db288-8ff5-40bb-ac7e-0c61f2e93d9b" />
 
-## Architecture de l’infrastructure
+### Architecture de l'infrastructure
 
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/de56d94f-fa52-4a39-a197-06e905f504b8" />
+<img width="1536" height="1024" alt="Architecture de l'infrastructure Aegis" src="https://github.com/user-attachments/assets/de56d94f-fa52-4a39-a197-06e905f504b8" />
 
-## Sécurisation de l’infrastructure
+| Machine | Adresse | Système | Rôles |
+|---|---|---|---|
+| `OPNsense-FW` | `192.168.56.2` (LAN) | OPNsense | Routage, filtrage, NAT, journaux |
+| `SRV-AEGISAD` | `192.168.56.10` | Windows Server 2022 | AD DS, DNS, DHCP, sauvegarde |
+| `SRV-AEGIS-WEB` | `192.168.56.22` | Debian 12 | NGINX HTTPS, portail interne |
+| `Zabbix server` | `192.168.56.24` | Debian | Zabbix 7.4, MariaDB |
+| `WIN-CLIENT01` | DHCP `.20` à `.50` | Windows | Poste joint au domaine |
 
-La sécurité d’Aegis Infra Lab est intégrée progressivement à chaque couche de l’infrastructure.
+Schéma détaillé, plan d'adressage et couches de sécurité : [docs/architecture.md](docs/architecture.md).
 
-L’objectif est de ne pas seulement protéger les machines individuellement, mais de mettre en place plusieurs niveaux de contrôle : réseau, systèmes, utilisateurs, services, supervision et sauvegarde.
+### Principes de sécurité appliqués
 
-## Principes de sécurité appliqués
+La sécurité est intégrée à chaque couche (réseau, systèmes, utilisateurs, services, supervision, sauvegarde) plutôt que machine par machine.
 
-<img width="1448" height="1086" alt="image" src="https://github.com/user-attachments/assets/a887f090-2806-4a12-861f-b3f742b2adcc" />
-
-## Déploiement d’OPNsense
-
-OPNsense est la pièce centrale du réseau dans Aegis Infra Lab.
-
-Je l’utilise comme **pare-feu et routeur** pour relier les différentes zones du laboratoire, contrôler les flux entre elles et gérer l’accès à Internet.
-
-L’objectif est d’éviter que toutes les machines puissent communiquer librement entre elles, et de pouvoir définir précisément quels échanges sont autorisés ou bloqués selon les besoins.
-
----
-
-## Déploiement de la machine virtuelle
-
-OPNsense est installé dans une machine virtuelle dédiée sous VirtualBox.
-
-Configuration utilisée :
-
-- **Nom de la VM :** `OPNsense-FW`
-- **Système :** FreeBSD 64-bit
-- **CPU :** 2 vCPU
-- **Mémoire :** 4 Go
-- **Stockage :** 20 à 32 Go
-- **Interface WAN :** NAT
-- **Interfaces internes :** réseaux VirtualBox dédiés aux différentes zones du laboratoire
-
-L’interface WAN permet à OPNsense d’accéder à Internet via la connexion réseau de la machine hôte.
-
-Les autres interfaces sont utilisées pour connecter les différentes zones du laboratoire.
-
-<img width="374" height="206" alt="Capture d&#39;écran 2026-09-21 215815" src="https://github.com/user-attachments/assets/9d9e51c9-ab7a-4ed0-8270-0535b833a2c1" />
-
+<img width="1448" height="1086" alt="Principes de sécurité appliqués" src="https://github.com/user-attachments/assets/a887f090-2806-4a12-861f-b3f742b2adcc" />
 
 ---
 
-## Interface Web d’administration
+## OPNsense · pare-feu et filtrage
 
-Une fois OPNsense installé et les interfaces réseau configurées, l’administration du pare-feu est réalisée depuis son interface Web.
+OPNsense est la pièce centrale du réseau : **pare-feu et routeur**, il relie les zones du lab, contrôle les flux entre elles et gère l'accès à Internet. Objectif : qu'aucune machine ne communique librement avec toutes les autres.
 
-Le tableau de bord permet d’avoir une vue rapide sur l’état du système, les services actifs, les passerelles ainsi que les interfaces LAN et WAN.
+### Machine virtuelle
 
-<img width="225" height="227" alt="Capture d&#39;écran 2026-09-22 203011" src="https://github.com/user-attachments/assets/c5223775-27a3-48e5-9b76-7d4370290d0c" />
+| Paramètre | Valeur |
+|---|---|
+| Nom de la VM | `OPNsense-FW` |
+| Système | FreeBSD 64-bit |
+| Ressources | 2 vCPU · 4 Go de RAM · 20 à 32 Go de disque |
+| WAN | NAT VirtualBox (accès Internet via l'hôte) |
+| LAN | réseau interne Aegis |
 
+<img width="374" height="206" alt="Machine virtuelle OPNsense" src="https://github.com/user-attachments/assets/9d9e51c9-ab7a-4ed0-8270-0535b833a2c1" />
 
----
+### Interface d'administration
 
-## Pourquoi OPNsense est important dans le projet
+Le tableau de bord donne l'état du système, des services, des passerelles et des interfaces LAN et WAN.
 
-J’ai choisi OPNsense pour avoir un point central capable de gérer les communications entre les différentes zones du laboratoire.
+<img width="225" height="227" alt="Tableau de bord OPNsense" src="https://github.com/user-attachments/assets/c5223775-27a3-48e5-9b76-7d4370290d0c" />
 
-Il me permet de travailler concrètement sur :
+### Rôle d'OPNsense dans le lab
 
-- le routage entre les sous-réseaux ;
-- la création de règles de pare-feu ;
-- le filtrage des flux entre les zones ;
-- la séparation des postes, serveurs et services ;
-- le principe du moindre privilège ;
-- la journalisation des communications ;
-- les tests de flux autorisés et bloqués.
-
-L’intérêt est surtout de pouvoir reproduire une logique proche d’une infrastructure d’entreprise, où les machines ne communiquent pas toutes librement entre elles et où chaque accès doit répondre à un besoin précis.
-
----
-
-
-## Schéma du rôle d’OPNsense
-
-Le schéma suivant présente la place d’OPNsense au sein du laboratoire et les différentes zones réseau qu’il contrôle.
+Routage entre sous-réseaux, règles de pare-feu, filtrage entre zones, séparation postes / serveurs / services, moindre privilège, journalisation et tests de flux.
 
 <img width="1312" height="1199" alt="Schéma du rôle d'OPNsense dans Aegis Infra Lab" src="https://github.com/user-attachments/assets/bcdf33cb-8f2e-4bcc-a655-fa13c91ad6d0" />
 
----
-
-## Segmentation réseau
-
-À ce stade du projet, les différentes machines du laboratoire utilisent un réseau Aegis commun afin de permettre les premiers déploiements et tests.
-
-La configuration réseau actuellement utilisée est la suivante :
+### Réseau en place
 
 | Interface | Zone | Sous-réseau |
 |---|---|---|
 | WAN | Internet | NAT VirtualBox |
 | LAN | Réseau Aegis | `192.168.56.0/24` |
 
-Adresses principales utilisées actuellement :
+OPNsense LAN `192.168.56.2` · SRV-AEGISAD `192.168.56.10` · plage DHCP `192.168.56.20` à `.50`.
 
-- OPNsense LAN : `192.168.56.2`
-- SRV-AEGISAD : `192.168.56.10`
-- WIN-CLIENT01 : attribution DHCP à partir de `192.168.56.20`
-- Plage DHCP : `192.168.56.20` à `192.168.56.50`
+Architecture cible : zones **Utilisateurs, Infrastructure, Services, Supervision, Sauvegarde** séparées par OPNsense.
 
-### Architecture cible
+<img width="1280" height="355" alt="Interfaces réseau OPNsense" src="https://github.com/user-attachments/assets/02062444-51a2-471f-95a3-b90ada471e0e" />
 
-À terme, le laboratoire pourra être segmenté en plusieurs zones dédiées :
+### Filtrage et alias
 
-- Utilisateurs
-- Infrastructure
-- Services
-- Supervision
-- Sauvegarde
+Règles fondées sur le **moindre privilège** : n'autoriser que les communications nécessaires.
 
-Cette évolution permettra de séparer davantage les postes, serveurs, services et sauvegardes afin de mieux contrôler les communications entre les différentes zones.
+<img width="1026" height="498" alt="Règles de pare-feu OPNsense" src="https://github.com/user-attachments/assets/4588ae7a-b9eb-4bd8-ad44-b2814caa520a" />
 
-## Interfaces réseau
-
-OPNsense est chargé de relier ces différentes zones et d’appliquer les règles de filtrage associées à chaque interface.
-
-À ce stade du projet, la configuration est mise en place progressivement. Les sous-réseaux et interfaces pourront être ajustés au fur et à mesure de l’évolution du laboratoire.
-
-<img width="1280" height="355" alt="Capture d&#39;écran 2026-09-22 203306" src="https://github.com/user-attachments/assets/02062444-51a2-471f-95a3-b90ada471e0e" />
-
----
-
-## Filtrage réseau
-
-Les règles de pare-feu sont mises en place afin d’appliquer une logique de **moindre privilège**.
-
-L’objectif est de n’autoriser que les communications réellement nécessaires au fonctionnement de l’infrastructure.
-
-Quelques exemples de règles prévues ou mises en place :
-
-- autoriser les postes utilisateurs à accéder à Internet ;
-- limiter l’accès des postes utilisateurs aux serveurs ;
-- autoriser uniquement les services nécessaires vers Windows Server ;
-- permettre à Zabbix de superviser les serveurs et équipements ;
-- empêcher l’accès direct des utilisateurs à la zone de sauvegarde ;
-- limiter les communications entre les différentes zones ;
-- bloquer les flux qui ne sont pas explicitement autorisés.
-
-<img width="1026" height="498" alt="Capture d&#39;écran 2026-09-22 201459" src="https://github.com/user-attachments/assets/4588ae7a-b9eb-4bd8-ad44-b2814caa520a" />
-
-## Validation d’un flux autorisé
-
-Un premier test a été réalisé afin de vérifier qu’un trafic légitime pouvait traverser correctement le pare-feu.
-
-Les journaux OPNsense affichent plusieurs entrées avec l’action :
-
-`pass`
-
-Cela confirme que les communications correspondant aux règles autorisées sont bien prises en compte et journalisées par le pare-feu.
-
-<img width="377" height="209" alt="Capture d&#39;écran 2026-09-22 200824 - Copie" src="https://github.com/user-attachments/assets/67f81f02-2bf9-4556-93a7-224255b771ec" />
-
-Cette étape permet de vérifier que les flux nécessaires au fonctionnement de l’infrastructure ne sont pas bloqués.
-
-Cette approche permet de réduire la surface d’attaque et de limiter les mouvements possibles en cas de compromission d’une machine.
-
-## Validation d’un flux bloqué
-
-Un second test a été réalisé afin de vérifier qu’une règle de blocage personnalisée était bien appliquée.
-
-Le trafic provenant du réseau LAN a volontairement été dirigé vers un service dont l’accès devait être refusé.
-
-Les journaux OPNsense font apparaître plusieurs événements associés à la règle :
-
-`USER_RULE: Block LAN to Services`
-
-<img width="1026" height="498" alt="Capture d&#39;écran 2026-09-22 201459" src="https://github.com/user-attachments/assets/5208f4c7-e05b-401b-901a-07a3a2f1c2de" />
-
-
-Cette capture confirme que le trafic concerné est bien identifié, bloqué puis journalisé par OPNsense.
-
-Ce test permet de valider le bon fonctionnement du filtrage mis en place entre les différentes zones du laboratoire.
-
-## Organisation des règles avec des alias
-
-Afin de simplifier la gestion des règles de pare-feu et d'améliorer leur lisibilité, plusieurs alias OPNsense ont été créés pour représenter les principaux serveurs de l'infrastructure.
-
-| Alias | Adresse / contenu | Rôle |
+| Alias | Contenu | Rôle |
 |---|---|---|
-| `SRV_AD` | `192.168.56.10` | Active Directory, DNS et DHCP |
-| `SRV_WEB` | `192.168.56.22` | Serveur Web NGINX |
-| `SRV_ZBX` | `192.168.56.24` | Serveur de supervision Zabbix |
-| `AEGIS_SERVERS` | Ensemble des serveurs | Regroupement des serveurs Aegis |
-| `WEB_PORTS` | `80`, `443` | Ports HTTP et HTTPS |
+| `SRV_AD` | `192.168.56.10` | Active Directory, DNS, DHCP |
+| `SRV_WEB` | `192.168.56.22` | Serveur web NGINX |
+| `SRV_ZBX` | `192.168.56.24` | Supervision Zabbix |
+| `AEGIS_SERVERS` | ensemble des serveurs | Regroupement |
+| `WEB_PORTS` | `80`, `443` | HTTP et HTTPS |
 
-Cette organisation permet d'utiliser des noms explicites dans les règles plutôt que de manipuler directement les adresses IP et les numéros de ports.
-Elle facilite également la maintenance : lorsqu'une adresse change, il suffit de modifier l'alias correspondant sans devoir reprendre l'ensemble des règles qui l'utilisent.
+Avec un alias, une adresse qui change ne casse plus les règles : on modifie l'alias, toutes les règles suivent.
 
-## Contrôle de l'accès au serveur Web
+Règle d'accès au serveur web :
 
+```
 Action      : PASS
 Protocole   : IPv4 TCP
 Source      : LAN net
 Destination : SRV_WEB
 Ports       : WEB_PORTS
+```
 
-Cette configuration permet d'identifier précisément le serveur concerné et de limiter l'accès aux ports nécessaires au fonctionnement du service Web.
-Elle s'inscrit dans la logique de moindre privilège retenue pour le laboratoire : autoriser les communications nécessaires au fonctionnement des services plutôt qu'ouvrir indistinctement l'ensemble des flux.
+OPNsense applique **la première règle qui correspond** : l'ordre des règles a été pris en compte. Politique complète : [docs/regles-pare-feu.md](docs/regles-pare-feu.md).
 
-## 🛠️ Incident réseau et diagnostic 
+### Validation d'un flux autorisé
 
-Lors de l'évolution de la configuration OPNsense, un problème de connectivité a été rencontré : le démarrage de la machine virtuelle OPNsense entraînait une perte d'accès réseau sur plusieurs autres machines virtuelles.
-L'analyse a montré que les interfaces WAN et LAN se retrouvaient sur le même segment réseau, ce qui créait une architecture incohérente pour un équipement destiné à assurer le routage entre deux réseaux.
-La configuration VirtualBox a donc été revue afin de distinguer les deux rôles
+Les journaux montrent des entrées `pass` : le trafic légitime traverse bien le pare-feu.
 
-WAN → réseau externe / NAT VirtualBox
-LAN → réseau interne Aegis
+<img width="377" height="209" alt="Journal OPNsense : flux autorisé" src="https://github.com/user-attachments/assets/67f81f02-2bf9-4556-93a7-224255b771ec" />
 
-La modification des cartes réseau virtuelles a nécessité une nouvelle affectation des interfaces dans OPNsense.
-Cet incident a permis de travailler sur un cas concret de diagnostic réseau, en analysant les interfaces, l'adressage et le rôle du routeur dans un environnement virtualisé.
+### Validation d'un flux bloqué
 
-## Bilan de la configuration OPNsense
+Trafic du LAN volontairement dirigé vers un service interdit : il est identifié, bloqué et journalisé par la règle `USER_RULE: Block LAN to Services`.
 
-Cette étape m'a permis de mettre en place la première brique de sécurité réseau du laboratoire et d'expérimenter son fonctionnement dans des conditions concrètes.
-J'ai notamment pu :
-
-- déployer OPNsense dans une machine virtuelle dédiée ;
-- configurer et distinguer les interfaces WAN et LAN ;
-- administrer le pare-feu depuis son interface Web ;
-- mettre en place des règles de filtrage ;
-- créer des alias pour les serveurs et les ports ;
-- contrôler l'accès HTTP/HTTPS au serveur NGINX ;
-- autoriser certains flux nécessaires et bloquer des communications non autorisées ;
-- vérifier le comportement des règles dans les journaux du pare-feu ;
-- diagnostiquer un problème de routage lié à la configuration réseau de VirtualBox.
-  
-OPNsense constitue ainsi la brique de routage et de filtrage du laboratoire Aegis. L'architecture pourra être étendue ultérieurement avec une segmentation plus poussée en plusieurs zones ou VLAN afin d'isoler davantage les utilisateurs, les serveurs, la supervision et les services.
-
-
-## Windows Server & Active Directory
-
-## Déploiement de Windows Server 2022
-
-Windows Server 2022 constitue la base de l’environnement Microsoft d’Aegis Infra Lab.
-
-Je l’utilise pour centraliser les principaux services d’infrastructure du laboratoire, notamment **Active Directory, DNS, DHCP et les stratégies de groupe (GPO)**.
-
-L’objectif est de reproduire un environnement proche de celui d’une entreprise, avec une gestion centralisée des utilisateurs, des postes et des ressources.
-
-La machine est déployée dans VirtualBox avec une configuration dédiée au laboratoire.
-
-Configuration utilisée :
-
-- **Nom de la VM :** `WIN-SRV-AD01`
-- **Système :** Windows Server 2022
-- **Rôle principal :** contrôleur de domaine
-- **Domaine :** `aegis.local`
-- **Adresse IP :** `192.168.56.10/24`
-- **Passerelle :** `192.168.56.2`
-- **DNS :** `192.168.56.10`
-
-Les rôles principaux installés sont :
-
-- **Active Directory Domain Services (AD DS)** ;
-- **DNS** ;
-- **DHCP** ;
-- **Services de fichiers et de stockage**.
-
-## Rôles installés
-
-Le Gestionnaire de serveur permet de vérifier rapidement les différents rôles actuellement déployés sur la machine.
-
-<img width="1620" height="703" alt="image" src="https://github.com/user-attachments/assets/8be086e8-0ebf-475c-8962-b8a6b95d83e0" />
-
-
-Cette configuration permet au serveur de centraliser l’authentification, la résolution DNS et l’attribution des paramètres réseau aux différentes machines du laboratoire.
+<img width="1026" height="498" alt="Journal OPNsense : flux bloqué" src="https://github.com/user-attachments/assets/5208f4c7-e05b-401b-901a-07a3a2f1c2de" />
 
 ---
 
-## Configuration réseau du serveur
+## Windows Server 2022 et Active Directory
 
-Le contrôleur de domaine utilise une adresse IP fixe afin de rester joignable de manière constante par les postes clients et les différents services du laboratoire.
+Windows Server 2022 centralise les services d'infrastructure : **Active Directory, DNS, DHCP et GPO**.
 
-<img width="391" height="450" alt="image" src="https://github.com/user-attachments/assets/795167c2-74c9-4bfc-8531-274bc439dd70" />
+| Paramètre | Valeur |
+|---|---|
+| VM | `WIN-SRV-AD01` (nom d'hôte `SRV-AEGISAD`) |
+| Rôle | Contrôleur de domaine `aegis.local` |
+| Adresse | `192.168.56.10/24` · passerelle `192.168.56.2` · DNS `192.168.56.10` |
+| Rôles installés | AD DS, DNS, DHCP, services de fichiers et de stockage |
 
-La passerelle correspond à l’interface LAN d’OPNsense, tandis que le serveur utilise son propre service DNS pour la résolution du domaine `aegis.local`.
+<img width="1620" height="703" alt="Rôles installés dans le Gestionnaire de serveur" src="https://github.com/user-attachments/assets/8be086e8-0ebf-475c-8962-b8a6b95d83e0" />
 
----
+Adresse fixe pour rester joignable en permanence ; la passerelle est OPNsense et le serveur utilise son propre DNS.
 
-## Domaine Active Directory
+<img width="391" height="450" alt="Configuration réseau du contrôleur de domaine" src="https://github.com/user-attachments/assets/795167c2-74c9-4bfc-8531-274bc439dd70" />
 
-Le domaine Active Directory utilisé dans Aegis Infra Lab est :
+<img width="352" height="219" alt="Domaine aegis.local" src="https://github.com/user-attachments/assets/457d874b-d863-4422-b6db-5572d74f1f49" />
 
-`aegis.local`
+### OU, groupes et utilisateurs
 
-<img width="352" height="219" alt="image" src="https://github.com/user-attachments/assets/457d874b-d863-4422-b6db-5572d74f1f49" />
+| Élément | Contenu |
+|---|---|
+| OU principale | `AEGIS-ENTREPRISE` |
+| Sous-OU | `Utilisateurs`, `Groupes`, `Ordinateurs`, `Serveurs` |
+| Groupes de sécurité | `Informatique`, `RH`, `Comptabilite` |
+| Comptes de test | `jdupont` (Informatique), `cmartin` (RH), `tbernard` (Comptabilite) |
 
+<img width="398" height="205" alt="Structure des unités d'organisation" src="https://github.com/user-attachments/assets/8d803896-45bc-4eb9-9832-7362b1b77d79" />
 
-Ce domaine servira ensuite à intégrer les postes Windows, centraliser les comptes utilisateurs, gérer les groupes et appliquer les stratégies de groupe.
+### Automatisation PowerShell
 
-## Active Directory — OU, utilisateurs et groupes
+Le script [`scripts/windows/New-AegisAD.ps1`](scripts/windows/New-AegisAD.ps1) crée les OU, les groupes et les comptes, puis rattache chaque compte à son groupe. Le mot de passe temporaire est **demandé à l'exécution** (`Read-Host -AsSecureString`), jamais écrit dans le script, et doit être changé à la première connexion. Relancé, le script ne recrée pas ce qui existe déjà ; `-WhatIf` permet une simulation.
 
-Après le déploiement de Windows Server 2022, j’ai mis en place Active Directory afin de centraliser la gestion des utilisateurs, des groupes et des ordinateurs du domaine `aegis.local`.
+<img width="944" height="716" alt="Exécution du script PowerShell" src="https://github.com/user-attachments/assets/a4622450-8487-4978-8622-4fab1ea9f2b7" />
 
-L’objectif est de reproduire une organisation simple d’entreprise, avec une structure claire permettant ensuite d’appliquer des droits d’accès et des stratégies de groupe de manière ciblée.
+<img width="151" height="121" alt="Utilisateurs de test" src="https://github.com/user-attachments/assets/9ad979a4-f7ba-40dd-ad95-446b90405a0d" />
 
-La structure utilisée comprend notamment :
+Les droits passent **par les groupes**, jamais directement par les utilisateurs : administration plus simple et moins d'erreurs.
 
-- une OU principale `AEGIS-ENTREPRISE` ;
-- une OU `Utilisateurs` ;
-- une OU `Groupes` ;
-- une OU `Ordinateurs` ;
-- une OU `Serveurs`.
-
-Des groupes de sécurité ont également été créés pour représenter plusieurs services :
-
-- `Informatique`
-- `RH`
-- `Comptabilite`
-
-## Structure des unités d’organisation
-
-L’arborescence Active Directory permet de séparer les différents types d’objets et de garder une organisation claire du domaine.
-
-<img width="398" height="205" alt="Capture d&#39;écran 2026-09-28 173556" src="https://github.com/user-attachments/assets/8d803896-45bc-4eb9-9832-7362b1b77d79" />
-
-
-Cette structure servira ensuite de base pour l’intégration des postes, l’application des GPO et la gestion des droits d’accès.
+<img width="322" height="88" alt="Groupes de sécurité" src="https://github.com/user-attachments/assets/ea069b9c-ff0a-42b1-8534-35d554f74de5" />
 
 ---
 
-## Automatisation avec PowerShell
+## DNS et DHCP
 
-Une partie de la configuration Active Directory est automatisée avec PowerShell afin de rendre le déploiement plus rapide et reproductible.
+### DNS
 
-Le script permet notamment de :
+Zone `aegis.local` sur SRV-AEGISAD : résolution des noms internes et localisation du contrôleur de domaine, indispensable à Active Directory.
 
-- créer l’OU principale `AEGIS-ENTREPRISE` ;
-- créer les sous-OU ;
-- créer les groupes de sécurité ;
-- créer plusieurs utilisateurs de test ;
-- affecter automatiquement les utilisateurs à leur groupe ;
-- demander un mot de passe temporaire au moment de l’exécution.
+Résolution du contrôleur de domaine depuis WIN-CLIENT01 :
 
-<img width="944" height="716" alt="Capture d&#39;écran 2026-09-28 173525" src="https://github.com/user-attachments/assets/a4622450-8487-4978-8622-4fab1ea9f2b7" />
+<img width="295" height="59" alt="Résolution DNS du contrôleur de domaine" src="https://github.com/user-attachments/assets/654d10b7-9a78-4b70-8ea9-6624f5db2fae" />
 
-Le mot de passe n’est pas stocké directement dans le script : il est demandé au moment de l’exécution avec `Read-Host -AsSecureString`.
+Enregistrements SRV utilisés par Active Directory :
 
-##  Utilisateurs et groupes de sécurité
+<img width="410" height="111" alt="Enregistrements SRV Active Directory" src="https://github.com/user-attachments/assets/fec133e4-bef1-4254-b163-fdf98c3647bc" />
 
-Des utilisateurs de test ont été créés afin de reproduire plusieurs profils présents dans une petite entreprise.
+### DHCP
 
-Chaque compte est rattaché à un groupe de sécurité correspondant à son service, ce qui permet ensuite de gérer plus facilement les droits d’accès et d’appliquer des règles adaptées.
+Étendue `192.168.56.20` à `192.168.56.50` sur `192.168.56.0/24`.
 
-Exemples de comptes utilisés dans le laboratoire :
+<img width="472" height="236" alt="Étendue DHCP" src="https://github.com/user-attachments/assets/a51abb00-6d73-4118-b1f3-ef3cdf4a0157" />
 
-- `jdupont` → groupe `Informatique`
-- `cmartin` → groupe `RH`
-- `tbernard` → groupe `Comptabilite`
+Options distribuées : passerelle `192.168.56.2`, DNS `192.168.56.10`, suffixe `aegis.local`.
 
-<img width="151" height="121" alt="image" src="https://github.com/user-attachments/assets/9ad979a4-f7ba-40dd-ad95-446b90405a0d" />
+<img width="502" height="290" alt="Options de l'étendue DHCP" src="https://github.com/user-attachments/assets/74126015-0e64-4932-8b7f-f451aa326082" />
 
+WIN-CLIENT01 reçoit `192.168.56.20`, la passerelle et le suffixe DNS :
 
-Les groupes de sécurité permettent notamment de :
+<img width="323" height="127" alt="Configuration reçue par le poste client" src="https://github.com/user-attachments/assets/19eb264f-c8f7-4a42-8f69-5bc53d159b07" />
 
-- centraliser la gestion des droits ;
-- éviter d’attribuer des permissions directement à chaque utilisateur ;
-- simplifier l’administration des accès ;
-- préparer l’application de droits sur les dossiers, services et ressources réseau.
+Le bail apparaît dans la console DHCP :
 
-<img width="322" height="88" alt="image" src="https://github.com/user-attachments/assets/ea069b9c-ff0a-42b1-8534-35d554f74de5" />
+<img width="855" height="257" alt="Bail DHCP dans la console" src="https://github.com/user-attachments/assets/e1be41b5-10dc-4901-886f-0f12c6214d4c" />
 
+---
 
-Lors de la création des comptes, un mot de passe temporaire est attribué et l’utilisateur doit le modifier lors de sa première connexion.
+## Poste client et GPO
 
-## DNS & DHCP
+### Jonction au domaine
 
-Windows Server 2022 assure également les services **DNS** et **DHCP** du laboratoire.
+WIN-CLIENT01 est joint à `aegis.local`, apparaît comme objet ordinateur, puis est déplacé dans l'OU dédiée pour recevoir les GPO.
 
-Ces deux rôles sont importants pour permettre aux postes clients de communiquer correctement sur le réseau et d’intégrer le domaine `aegis.local`.
+<img width="403" height="149" alt="Poste dans Active Directory" src="https://github.com/user-attachments/assets/4808fda3-c574-46c1-b42f-dc68160964d7" />
 
-## DNS
+<img width="327" height="62" alt="Poste dans l'OU Ordinateurs" src="https://github.com/user-attachments/assets/69e702f2-7f86-4e93-a74e-c17ff2c80a8c" />
 
-Le service DNS est utilisé pour résoudre les noms de machines et de services du domaine `aegis.local`.
+Connexion avec un compte AD : l'authentification centralisée fonctionne.
 
-Il joue un rôle important dans le fonctionnement d’Active Directory, notamment pour permettre aux postes clients de localiser le contrôleur de domaine et d’accéder aux différents services du laboratoire.
+<img width="237" height="77" alt="Connexion avec un compte du domaine" src="https://github.com/user-attachments/assets/f080706c-637d-47c3-aa68-a9f7225efbd2" />
 
-Une zone DNS dédiée au domaine `aegis.local` est configurée sur `SRV-AEGISAD`.
+### GPO · restriction du Panneau de configuration
 
-Le DNS permet notamment de :
+GPO liée à l'OU `Utilisateurs` : accès au Panneau de configuration et aux paramètres Windows interdit.
 
-- résoudre les noms des machines internes ;
-- localiser le contrôleur de domaine ;
-- assurer le bon fonctionnement d’Active Directory ;
-- permettre aux postes clients d’accéder aux différents services du laboratoire.
+<img width="831" height="529" alt="Paramètre de la GPO" src="https://github.com/user-attachments/assets/deb4ad0e-b452-4519-be17-e704cae84ef9" />
 
-Des tests de résolution sont ensuite réalisés depuis `WIN-CLIENT01`.
+Sur le poste, l'ouverture est refusée : la stratégie est bien appliquée.
 
-Le premier test permet de vérifier que le nom du serveur Active Directory est correctement résolu vers son adresse IP :
+<img width="473" height="270" alt="Accès au Panneau de configuration refusé" src="https://github.com/user-attachments/assets/4c667ee0-a4d4-474e-a4f5-5602da3bf991" />
 
-<img width="295" height="59" alt="Capture d&#39;écran 2026-09-29 151736" src="https://github.com/user-attachments/assets/654d10b7-9a78-4b70-8ea9-6624f5db2fae" />
+### GPO · verrouillage automatique
 
-Un second test permet de vérifier les enregistrements SRV utilisés par Active Directory pour localiser le contrôleur de domaine :
+Verrouillage de session après **300 secondes** d'inactivité, contre l'accès à une session laissée ouverte.
 
-<img width="410" height="111" alt="Capture d&#39;écran 2026-09-29 153313" src="https://github.com/user-attachments/assets/fec133e4-bef1-4254-b163-fdf98c3647bc" />
+<img width="544" height="228" alt="Paramètre de verrouillage automatique" src="https://github.com/user-attachments/assets/342be955-794a-40f3-bc9a-71451dfff933" />
 
+<img width="510" height="401" alt="Session verrouillée automatiquement" src="https://github.com/user-attachments/assets/6b121a4e-4554-47e7-8a4e-0e9e927b417c" />
 
-## DHCP
+---
 
-Le service DHCP est utilisé pour attribuer automatiquement les paramètres réseau aux postes clients du laboratoire.
+## Sauvegarde et restauration
 
-Une étendue DHCP est configurée sur le réseau `192.168.56.0/24`.
+Sauvegarde complète de SRV-AEGISAD avec **Sauvegarde Windows Server** : données, applications et état du système, sur un volume dédié `E:` séparé du disque système.
 
-La plage d’adresses distribuée est comprise entre `192.168.56.20` et `192.168.56.50`.
+<img width="324" height="280" alt="Sauvegarde complète sélectionnée" src="https://github.com/user-attachments/assets/0632605e-0634-41b3-a268-564d82da34f0" />
 
-=
-<img width="472" height="236" alt="image" src="https://github.com/user-attachments/assets/a51abb00-6d73-4118-b1f3-ef3cdf4a0157" />
+<img width="326" height="288" alt="Destination sur le volume dédié" src="https://github.com/user-attachments/assets/b13a3fe3-393f-48a9-be47-fe0b0efcc271" />
 
+<img width="1129" height="719" alt="Sauvegarde réussie" src="https://github.com/user-attachments/assets/52426e85-9eac-47a9-8abe-4ad184d9974f" />
 
-Les options de l’étendue permettent ensuite de transmettre automatiquement les principaux paramètres réseau aux postes clients :
+### Test de restauration
 
-- passerelle par défaut : `192.168.56.2` ;
-- serveur DNS : `192.168.56.10` ;
-- suffixe DNS : `aegis.local`.
-  
-<img width="502" height="290" alt="image" src="https://github.com/user-attachments/assets/74126015-0e64-4932-8b7f-f451aa326082" />
+Un fichier de test est créé, sauvegardé, puis supprimé. Il est récupéré depuis la dernière sauvegarde et restauré à son emplacement d'origine : **la sauvegarde est exploitable**.
 
+<img width="367" height="289" alt="Assistant de récupération" src="https://github.com/user-attachments/assets/652dbb82-bccb-4cd9-a7e5-724b81babdb0" />
 
-Afin de vérifier le bon fonctionnement du service, `WIN-CLIENT01` est configuré pour obtenir automatiquement sa configuration réseau.
+<img width="395" height="303" alt="Fichier restauré" src="https://github.com/user-attachments/assets/890fd8d9-259b-4a78-a0c2-c9acdda97908" />
 
-Le poste reçoit alors l’adresse `192.168.56.20`, ainsi que la passerelle et le suffixe DNS définis dans l’étendue.
+---
 
-<img width="323" height="127" alt="image" src="https://github.com/user-attachments/assets/19eb264f-c8f7-4a42-8f69-5bc53d159b07" />
+## Debian 12 et portail NGINX
 
+| Paramètre | Valeur |
+|---|---|
+| VM | `SRV-DEBIAN01` (supervisée sous le nom `SRV-AEGIS-WEB`) |
+| Système | Debian 12 · 2 vCPU · 2 à 4 Go de RAM · 20 à 30 Go |
+| Adresse | `192.168.56.22/24` · passerelle `192.168.56.2` · DNS `192.168.56.10` |
 
-Le bail attribué au poste client apparaît également dans la console DHCP du serveur.
+### NGINX
 
-<img width="855" height="257" alt="image" src="https://github.com/user-attachments/assets/e1be41b5-10dc-4901-886f-0f12c6214d4c" />
+NGINX installé, activé au démarrage et vérifié avec `systemctl` (`active (running)`), puis testé depuis un poste du réseau.
 
-Ces tests permettent de confirmer que le serveur DHCP distribue correctement les paramètres réseau aux postes clients du laboratoire.
+<img width="598" height="395" alt="Page NGINX accessible depuis le réseau" src="https://github.com/user-attachments/assets/db39b389-d909-4613-82ac-26cba26275f8" />
 
-## Intégration du poste Windows au domaine
+### Nom interne
 
-Une fois les services Active Directory, DNS et DHCP configurés, le poste `WIN-CLIENT01` est intégré au domaine `aegis.local`.
+Enregistrement A `web.aegis.local` dans la zone AD : le portail est joignable par son nom.
 
-L’objectif est de permettre au poste client d’utiliser les comptes centralisés dans Active Directory et de recevoir les stratégies de groupe appliquées au domaine.
+<img width="371" height="263" alt="Enregistrement DNS web.aegis.local" src="https://github.com/user-attachments/assets/bd8fa447-9c24-4a80-afbd-83e3be6434e1" />
 
-La jonction est réalisée en utilisant un compte administrateur du domaine.
+### Portail interne
 
-Après l’intégration, le poste apparaît dans Active Directory comme objet ordinateur.
+La page par défaut est remplacée par un portail technique : environnement Windows, réseau et pare-feu, serveur Debian, services web, sauvegarde, documentation, sécurité et protection des données.
 
-<img width="403" height="149" alt="image" src="https://github.com/user-attachments/assets/4808fda3-c574-46c1-b42f-dc68160964d7" />
+<img width="695" height="434" alt="Portail Aegis Internal Portal" src="https://github.com/user-attachments/assets/e5f5c5a0-f1d9-46bd-9f48-f83e79e2ad00" />
 
-Le poste est ensuite déplacé dans l’unité d’organisation dédiée aux ordinateurs du laboratoire afin de faciliter l’application des futures stratégies de groupe.
+### Page d'état des services
 
-<img width="327" height="62" alt="image" src="https://github.com/user-attachments/assets/69e702f2-7f86-4e93-a74e-c17ff2c80a8c" />
+Nom d'hôte, IP, uptime, disque, mémoire, état de NGINX et de SSH, résolution DNS AD : des valeurs **réelles**, régénérées automatiquement par un timer systemd ([`scripts/linux/aegis-status.sh`](scripts/linux/aegis-status.sh), [`config/systemd/`](config/systemd/)).
 
-##  Connexion avec un utilisateur Active Directory
+<img width="637" height="384" alt="Page d'état des services" src="https://github.com/user-attachments/assets/07855c23-0a93-44f4-ba07-c783fe9e0260" />
 
-Après l’intégration du poste au domaine, une connexion est réalisée avec un compte utilisateur créé dans Active Directory.
+### Zone d'administration
 
-Cette étape permet de vérifier que l’authentification centralisée fonctionne correctement et que le poste client utilise bien le contrôleur de domaine `SRV-AEGISAD`.
+Zone protégée par authentification, séparée des pages publiques ; les journaux NGINX tracent les accès et les erreurs.
 
-<img width="237" height="77" alt="image" src="https://github.com/user-attachments/assets/f080706c-637d-47c3-aa68-a9f7225efbd2" />
+<img width="236" height="199" alt="Zone d'administration authentifiée" src="https://github.com/user-attachments/assets/413b0dce-2176-4e1b-91bd-139e7d9cf380" />
 
-## Stratégies de groupe — GPO
+### Protection des données
 
-Les stratégies de groupe permettent de centraliser la configuration et la sécurisation des postes et des utilisateurs du domaine `aegis.local`.
+Section documentant les principes appliqués : minimisation, identités fictives, accès centralisés, moindre privilège, journalisation, sauvegarde, conservation limitée. Le lab n'est pas présenté comme « certifié RGPD » : il montre comment intégrer ces principes dès la conception.
 
-Dans Aegis Infra Lab, les GPO sont utilisées pour appliquer automatiquement certaines règles aux utilisateurs et aux ordinateurs présents dans les différentes unités d’organisation.
+<img width="956" height="461" alt="Section protection des données" src="https://github.com/user-attachments/assets/93673d25-e4f7-429c-bab8-6fbb899803a2" />
 
-L’objectif est de reproduire une administration centralisée proche d’un environnement d’entreprise, où les paramètres ne sont pas configurés manuellement poste par poste.
+### Suivi des incidents et journal des changements
 
-Plusieurs stratégies sont mises en place afin de tester différents types de configuration :
+Chaque incident est documenté (problème, cause, vérifications, résolution, résultat) et chaque changement est associé à un objectif et à un état de validation.
 
-- restrictions utilisateur ;
-- paramètres de sécurité ;
-- configuration des postes ;
-- application automatique de règles selon l’unité d’organisation.
+<img width="690" height="428" alt="Suivi des incidents" src="https://github.com/user-attachments/assets/e32f0ef2-8d78-4c5c-88e3-9e0a038ecc9b" />
 
-## Restriction du Panneau de configuration
+<img width="639" height="241" alt="Journal des changements" src="https://github.com/user-attachments/assets/9ed7cb07-7a63-42a6-b866-dd7d3bf7f9af" />
 
-Une première stratégie de groupe est mise en place afin d’interdire l’accès au Panneau de configuration et aux paramètres Windows pour les utilisateurs concernés.
+---
 
-La GPO est liée à l’unité d’organisation `Utilisateurs`, ce qui permet de cibler les comptes présents dans cette OU.
+## HTTPS et autorité de certification interne
 
-Chemin de configuration :
+- Autorité interne **Aegis Root CA**, distincte du certificat serveur.
+- Certificat pour `web.aegis.local` signé par cette autorité ([`scripts/linux/aegis-ca.sh`](scripts/linux/aegis-ca.sh)).
+- NGINX en écoute sur 443, **redirection automatique HTTP → HTTPS** ([`config/nginx/aegis-portal.conf`](config/nginx/aegis-portal.conf)).
+- Aegis Root CA ajoutée aux autorités de confiance du poste client : connexion sans avertissement.
+- Connexion en **TLS 1.3**, chiffrement **AES-128-GCM**, **SHA-256**.
 
-<img width="831" height="529" alt="Capture d&#39;écran 2026-09-29 165338" src="https://github.com/user-attachments/assets/deb4ad0e-b452-4519-be17-e704cae84ef9" />
+<img width="856" height="487" alt="Connexion HTTPS au portail" src="https://github.com/user-attachments/assets/8163c3e4-1f7e-466d-8fb8-2aee180f4fbc" />
 
-Après actualisation des stratégies sur le poste client, l’ouverture du Panneau de configuration est refusée pour l’utilisateur concerné.
+Firefox confirme que la connexion est sécurisée et que le certificat est vérifié par l'autorité interne :
 
-<img width="473" height="270" alt="image" src="https://github.com/user-attachments/assets/4c667ee0-a4d4-474e-a4f5-5602da3bf991" />
+<img width="847" height="529" alt="Connexion sécurisée vérifiée par Firefox" src="https://github.com/user-attachments/assets/804ce53d-4280-4be0-8849-ec121f96d59e" />
 
-Ce test confirme que la stratégie configurée sur le contrôleur de domaine est correctement appliquée au poste client.
+Chaîne de confiance : certificat `web.aegis.local` signé par Aegis Root CA :
 
-### GPO de verrouillage automatique
+<img width="799" height="661" alt="Certificat signé par Aegis Root CA" src="https://github.com/user-attachments/assets/5280fe1e-ca86-4797-890d-1d224b373f1b" />
 
-Une seconde stratégie de groupe est mise en place afin de renforcer la sécurité des postes du domaine.
+---
 
-Cette GPO force le verrouillage automatique de la session après `300 secondes` d’inactivité.
+## Supervision avec Zabbix
 
-Le paramètre configuré est le suivant :
+Zabbix 7.4 centralise la surveillance : disponibilité, CPU, mémoire, stockage, réseau, services DNS et DHCP, NGINX (connexions, requêtes, temps de réponse) et alertes par sévérité.
 
-<img width="544" height="228" alt="Capture d&#39;écran 2026-09-29 170516" src="https://github.com/user-attachments/assets/342be955-794a-40f3-bc9a-71451dfff933" />
+### Hôtes supervisés
 
-Après application de la stratégie sur le poste client, la session se verrouille automatiquement lorsque la période d’inactivité définie est atteinte. 
+| Groupe | Hôte | Adresse | Modèles |
+|---|---|---|---|
+| Aegis - Windows Servers | `SRV-AEGIS-AD` | `192.168.56.10` | Windows by Zabbix agent |
+| Aegis - Linux Servers | `SRV-AEGIS-WEB` | `192.168.56.22` | Linux by Zabbix agent · Nginx by Zabbix agent |
+| Zabbix servers | `Zabbix server` | `192.168.56.24` | autosupervision |
 
-Cette mesure permet de limiter les risques d’accès non autorisé à une session laissée ouverte sans surveillance.
+Agents sur le port **10050/tcp**.
 
-<img width="510" height="401" alt="Capture d&#39;écran 2026-09-29 170543" src="https://github.com/user-attachments/assets/6b121a4e-4554-47e7-8a4e-0e9e927b417c" />
+<img width="752" height="298" alt="Groupes d'hôtes Zabbix" src="https://github.com/user-attachments/assets/fbc457de-d361-425f-95c4-7a5f97a31ba9" />
 
-## Sauvegarde du serveur
+<img width="845" height="417" alt="Hôtes et modèles associés" src="https://github.com/user-attachments/assets/beefa6bf-f4f0-44d0-a708-2b984bb42fcc" />
 
-Afin de protéger les services critiques du laboratoire, une sauvegarde du serveur `SRV-AEGISAD` est mise en place avec la fonctionnalité **Sauvegarde Windows Server**.
+### NGINX
 
-L’objectif est de disposer d’une copie du système permettant de récupérer les données et les composants du serveur en cas de problème.
+Métriques fournies par `stub_status`, **accessible uniquement en local** pour ne pas exposer ces informations sur le réseau.
 
-Une sauvegarde complète du serveur est sélectionnée afin d’inclure les données, les applications ainsi que l’état du système.
+### Services Windows
 
-<img width="324" height="280" alt="Capture d&#39;écran 2026-09-29 212508" src="https://github.com/user-attachments/assets/0632605e-0634-41b3-a268-564d82da34f0" />
+DNS et DHCP sont surveillés individuellement (`service.info["DNS",state]`) : on distingue la disponibilité de la machine de celle des services qu'elle héberge.
 
-La sauvegarde est stockée sur un volume dédié `E:`, séparé du disque système.
+<img width="876" height="253" alt="État du service DNS" src="https://github.com/user-attachments/assets/dec48055-ee03-4ffb-8df6-a95d095ebbd7" />
 
-<img width="326" height="288" alt="Capture d&#39;écran 2026-09-29 212529" src="https://github.com/user-attachments/assets/b13a3fe3-393f-48a9-be47-fe0b0efcc271" />
+<img width="875" height="241" alt="État du service DHCP" src="https://github.com/user-attachments/assets/359c23c5-e40f-439f-8667-f3412e10a3e1" />
 
-Avant l’exécution, l’assistant permet de vérifier les différents éléments inclus dans la sauvegarde, notamment le disque système, l’état du système et les éléments nécessaires à une récupération complète.
+### Tableau de bord « Aegis Infrastructure Monitoring »
 
-La sauvegarde est ensuite exécutée et son résultat est contrôlé depuis la console Windows Server Backup.
+Ressources, réseau, services, NGINX, disponibilité des hôtes et problèmes par sévérité, sur un seul écran.
 
-<img width="1129" height="719" alt="Capture d&#39;écran 2026-09-29 213417" src="https://github.com/user-attachments/assets/52426e85-9eac-47a9-8abe-4ad184d9974f" />
+<img width="884" height="385" alt="Tableau de bord Aegis Infrastructure Monitoring" src="https://github.com/user-attachments/assets/09e6c7d1-8fe5-48c3-973f-d41380e1a1c7" />
 
-La réussite de cette opération permet de valider la mise en place d’une première stratégie de protection du contrôleur de domaine et de ses services.
+| Domaine | Métriques |
+|---|---|
+| CPU · mémoire · stockage | Utilisation |
+| Réseau | Trafic entrant et sortant |
+| Disponibilité | État des agents et des hôtes : **3 disponibles, 0 indisponible** |
+| Windows | DNS, DHCP et services |
+| NGINX | Connexions, requêtes, temps de réponse |
+| Alertes | Désastre · Haut · Moyen · Avertissement · Information |
 
-## Test de restauration
+Pendant les tests, Zabbix a détecté de vrais événements sur SRV-AEGIS-AD (charge CPU élevée, agent temporairement indisponible, horloge désynchronisée), puis enregistré automatiquement leur résolution.
 
-Afin de vérifier que la sauvegarde est réellement exploitable, un test de restauration est réalisé sur un fichier volontairement supprimé.
+<img width="1536" height="1024" alt="Résultat de la supervision" src="https://github.com/user-attachments/assets/7dcb2400-793e-4f78-91a0-13c67787e70f" />
 
-Un fichier de test est créé sur le serveur, puis supprimé après l’exécution de la sauvegarde.
+---
 
-Depuis **Sauvegarde Windows Server**, l’assistant de récupération est utilisé afin de restaurer le fichier depuis la dernière sauvegarde disponible.
+## Tests et validations
 
-<img width="367" height="289" alt="image" src="https://github.com/user-attachments/assets/652dbb82-bccb-4cd9-a7e5-724b81babdb0" />
+<img width="1536" height="1024" alt="Tests et validations finales" src="https://github.com/user-attachments/assets/70d1b45e-049f-4082-897a-92e8d4062081" />
 
-Le fichier est ensuite restauré à son emplacement d’origine.
+Le script [`scripts/windows/Test-AegisInfra.ps1`](scripts/windows/Test-AegisInfra.ps1) rejoue les principales vérifications depuis WIN-CLIENT01 : appartenance au domaine, configuration DHCP reçue, DNS (A et SRV), ports du contrôleur de domaine, HTTPS et redirection HTTP, accès à Zabbix. Synthèse des résultats : [docs/BILAN.md](docs/BILAN.md).
 
-<img width="395" height="303" alt="image" src="https://github.com/user-attachments/assets/890fd8d9-259b-4a78-a0c2-c9acdda97908" />
+---
 
-Ce test permet de confirmer que la sauvegarde réalisée est exploitable et que les données peuvent être récupérées en cas de suppression ou de problème.
+## Incidents résolus
 
-## Bilan de l’environnement Windows
+Démarche suivie : **symptôme → collecte d'informations → analyse des journaux et configurations → cause → correction → test**.
 
-Cette première partie du laboratoire a permis de mettre en place et de valider les principaux services d’une infrastructure Windows d’entreprise.
+| Incident | Cause | Correction |
+|---|---|---|
+| Perte de réseau au démarrage d'OPNsense | WAN et LAN sur le même segment VirtualBox | WAN en NAT, LAN sur le réseau Aegis, réaffectation des interfaces |
+| Zabbix ne joint pas MariaDB | `Access denied for user 'zabbix'@'localhost' (using password: NO)` | Utilisateur, droits et paramètres de connexion corrigés |
+| Hôtes mal associés dans Zabbix | Noms d'hôte et modèles différents entre agent et serveur | Agents reconfigurés, modèles adaptés |
+| Métriques NGINX absentes | Pas de page `stub_status` | Page créée, limitée au local, testée avec `curl` |
+| Tableau de bord peu lisible | Valeurs brutes | Éléments en pourcentage |
 
-Les éléments suivants ont été déployés et testés :
+Fiches détaillées : [docs/incidents.md](docs/incidents.md).
 
-- Windows Server 2022 comme contrôleur de domaine ;
-- Active Directory avec utilisateurs, groupes et unités d’organisation ;
-- services DNS et DHCP ;
-- intégration d’un poste Windows au domaine ;
-- authentification avec un compte Active Directory ;
-- application de stratégies de groupe (GPO) ;
-- automatisation de certaines tâches avec PowerShell ;
-- sauvegarde complète du serveur ;
-- test de restauration des données.
-
-Cette étape constitue la base de l’infrastructure Aegis Infra Lab et permet désormais d’intégrer progressivement les autres briques du projet, notamment Linux, les services web et la supervision.
-
-## Debian 12 & services Linux
-
-Après la mise en place de l’environnement Windows, une machine Debian 12 est ajoutée au laboratoire afin d’intégrer une partie Linux à l’infrastructure.
-
-L’objectif est de disposer d’un serveur Linux dédié à l’hébergement de services, à l’administration système et aux futurs tests de supervision et de sécurisation.
-
-## Déploiement de Debian 12
-
-Configuration prévue :
-
-- Nom de la VM : `SRV-DEBIAN01`
-- Système : Debian 12
-- CPU : 2 vCPU
-- Mémoire : 2 à 4 Go
-- Stockage : 20 à 30 Go
-- Adresse IP : `192.168.56.22/24`
-- Passerelle : `192.168.56.2`
-- DNS : `192.168.56.10`
-
--- 
-
-## Déploiement du serveur web NGINX
-
-Afin d’ajouter un service web interne au laboratoire Aegis, j’ai installé NGINX sur le serveur Debian. L’objectif était d’héberger un portail technique centralisant les informations utiles à l’exploitation de l’infrastructure.
-Après l’installation, le service a été activé au démarrage du système puis vérifié avec systemctl. Le statut active (running) confirme que NGINX fonctionne correctement sur le serveur.
-La page par défaut de NGINX a ensuite été testée depuis un poste du réseau afin de vérifier que le service HTTP était bien accessible à distance.
-
-<img width="598" height="395" alt="Capture d&#39;écran 2026-09-30 172247" src="https://github.com/user-attachments/assets/db39b389-d909-4613-82ac-26cba26275f8" />
-
--- 
-
-## Intégration au DNS interne
-
-Pour éviter d’accéder au serveur web directement par son adresse IP, un enregistrement DNS de type A a été créé dans la zone aegis.local.
-Le nom web.aegis.local permet ainsi d’accéder au portail NGINX depuis les machines utilisant le serveur DNS Active Directory.
-Cette configuration permet d’intégrer le service Linux au reste de l’infrastructure et de conserver une résolution de noms centralisée.
-
-<img width="371" height="263" alt="Capture d&#39;écran 2026-09-30 175639" src="https://github.com/user-attachments/assets/bd8fa447-9c24-4a80-afbd-83e3be6434e1" />
-
-## Création du portail Aegis Internal Portal
-
-La page NGINX par défaut a ensuite été remplacée par un portail technique interne développé pour le laboratoire.
-Ce portail permet de centraliser plusieurs informations concernant l’infrastructure :
-- environnement Windows ;
-- réseau et pare-feu ;
-- serveur Debian ;
-- services web ;
-- sauvegarde ;
-- documentation ;
-- sécurité ;
-- protection des données.
-  
-L’objectif est de disposer d’une interface simple permettant de retrouver rapidement l’état et l’organisation des différents composants du laboratoire.
-
-<img width="695" height="434" alt="Capture d&#39;écran 2026-09-30 184941" src="https://github.com/user-attachments/assets/e5f5c5a0-f1d9-46bd-9f48-f83e79e2ad00" />
-
-## État des services
-
-Une page dédiée à l’état des services a été ajoutée au portail afin d’obtenir une vue synthétique du serveur Debian.
-Elle affiche notamment :
-
-- le nom d’hôte ;
-- l’adresse IP ;
-- l’uptime ;
-- l’utilisation du disque ;
-- l’utilisation de la mémoire ;
-- l’état du service NGINX ;
-- l’état du service SSH ;
-- le résultat de la résolution DNS Active Directory.
-  
-Les informations affichées sont générées à partir de l’état réel du serveur et ne sont pas simplement renseignées manuellement dans la page.
-
-<img width="637" height="384" alt="Capture d&#39;écran 2026-09-30 184745" src="https://github.com/user-attachments/assets/07855c23-0a93-44f4-ba07-c783fe9e0260" />
-
-## Automatisation de la mise à jour
-
-La mise à jour de la page d’état est automatisée avec systemd.
-Un timer exécute périodiquement le script chargé de récupérer les informations système et de régénérer la page de supervision légère du portail.
-Cette automatisation permet de maintenir les informations à jour sans intervention manuelle et constitue une première approche de supervision avant le déploiement d’un outil dédié comme Zabbix.
-
-## Sécurité et contrôle des accès
-
-Le portail comprend également une zone d’administration protégée par authentification.
-Cette séparation permet de distinguer les informations générales du portail des zones réservées à l’administration.
-Les journaux NGINX permettent également de conserver une trace des accès au serveur web et d’identifier d’éventuelles erreurs ou tentatives d’accès.
-
-<img width="236" height="199" alt="Capture d&#39;écran 2026-09-30 184223" src="https://github.com/user-attachments/assets/413b0dce-2176-4e1b-91bd-139e7d9cf380" />
-
-
-## Protection des données et principes RGPD
-
-Une section dédiée à la protection des données a été ajoutée afin de documenter les bonnes pratiques appliquées dans le laboratoire.
-Elle présente notamment :
-
-- la minimisation des données ;
-- l’utilisation d’identités fictives ;
-- la gestion centralisée des accès ;
-- le principe du moindre privilège ;
-- la journalisation ;
-- la sauvegarde ;
-- la conservation limitée des informations.
-- 
-Cette section ne présente pas le laboratoire comme certifié conforme au RGPD. Elle permet plutôt de montrer comment certains principes de protection des données peuvent être intégrés à la conception et à l’exploitation d’une infrastructure.
-
-<img width="956" height="461" alt="Capture d&#39;écran 2026-09-30 192717" src="https://github.com/user-attachments/assets/93673d25-e4f7-429c-bab8-6fbb899803a2" />
-
-## Suivi des incidents
-
-Le portail contient une section consacrée aux incidents rencontrés pendant le déploiement.
-Chaque incident peut être documenté avec :
-
-- le problème constaté ;
-- la cause identifiée ;
-- les vérifications effectuées ;
-- la résolution mise en œuvre ;
-- le résultat final.
-Les incidents liés à la jonction au domaine, à la résolution DNS et à la connectivité SSH ont par exemple été conservés afin de garder une trace des problèmes rencontrés et des solutions appliquées.
-
-Cette partie permet également de montrer la démarche de diagnostic utilisée pendant le projet.
-
-<img width="690" height="428" alt="Capture d&#39;écran 2026-09-30 191902" src="https://github.com/user-attachments/assets/e32f0ef2-8d78-4c5c-88e3-9e0a038ecc9b" />
-
-## Journal des changements
-
-Un journal des changements a été ajouté afin de suivre les principales évolutions du laboratoire.
-Il permet de conserver une trace des déploiements et modifications importantes, comme :
-
-- l’installation d’OPNsense ;
-- le déploiement de Windows Server ;
-- la jonction du poste client au domaine ;
-- l’intégration de Debian à Active Directory ;
-- le déploiement de NGINX ;
-- la création du portail interne.
-  
-Chaque changement est associé à un objectif et à un état de validation.
-
-<img width="639" height="241" alt="Capture d&#39;écran 2026-09-30 191949" src="https://github.com/user-attachments/assets/9ed7cb07-7a63-42a6-b866-dd7d3bf7f9af" />
-
-## Bilan du déploiement NGINX
-
-Le déploiement de NGINX a permis d’aller au-delà de la simple installation d’un serveur web.
-Le serveur Debian héberge désormais un portail interne intégré à l’infrastructure Aegis, avec résolution DNS, état des services, automatisation avec systemd, documentation, suivi des incidents, journal des changements et prise en compte de plusieurs principes de sécurité et de protection des données.
-
-Cette partie du projet permet de mettre en pratique l’administration Linux, les services web, le DNS, l’automatisation et la documentation technique au sein d’une même infrastructure.
-
-## Sécurisation du portail avec HTTPS
-
-Le portail Aegis est sécurisé avec HTTPS afin de chiffrer les communications entre les postes clients et le serveur NGINX.
-Une autorité de certification interne nommée Aegis Root CA est mise en place afin de signer les certificats utilisés dans le laboratoire. Un certificat serveur est ensuite généré pour le nom interne web.aegis.local et configuré dans NGINX.
-Le serveur web écoute sur le port 443 et les connexions HTTP sont automatiquement redirigées vers HTTPS.
-
-Le certificat racine Aegis Root CA est ajouté aux autorités de certification de confiance du poste client. Le navigateur peut ainsi vérifier l’identité du serveur et établir une connexion HTTPS sans avertissement de sécurité.
-Les informations de connexion confirment l’utilisation de TLS 1.3 avec un chiffrement AES-128-GCM et SHA-256.
-
-<img width="856" height="487" alt="image" src="https://github.com/user-attachments/assets/8163c3e4-1f7e-466d-8fb8-2aee180f4fbc" />
-
-Cette configuration permet de mettre en pratique plusieurs éléments liés à la sécurisation des services web : gestion d’une autorité de certification interne, génération et signature d’un certificat serveur, gestion de la confiance côté client et chiffrement des communications.
-
-Le portail web.aegis.local est accessible en HTTPS et le certificat présenté par le serveur est reconnu comme fiable par le navigateur.
-
-Sous la capture de la fenêtre de sécurité :
-Firefox confirme que la connexion au portail est sécurisée et que le certificat est vérifié par l’autorité interne Aegis Infra Lab.
-
-<img width="847" height="529" alt="image" src="https://github.com/user-attachments/assets/804ce53d-4280-4be0-8849-ec121f96d59e" />
-
-Le certificat serveur de web.aegis.local est signé par l’autorité de certification interne Aegis Root CA, distincte du certificat serveur et utilisée comme racine de confiance du laboratoire.
-<img width="799" height="661" alt="image" src="https://github.com/user-attachments/assets/5280fe1e-ca86-4797-890d-1d224b373f1b" />
-
-## Supervision de l'infrastructure avec Zabbix
-
-Afin d'assurer la visibilité sur l'état de l'infrastructure Aegis, une solution de supervision centralisée basée sur Zabbix 7.4 a été mise en place.
-
-L'objectif est de centraliser la surveillance des différents serveurs du laboratoire et de suivre à la fois leur disponibilité, leurs ressources système, leur activité réseau ainsi que certains services critiques.
-
-La supervision permet notamment de suivre :
-- l'utilisation CPU ;
-- l'utilisation de la mémoire ;
-- l'utilisation du stockage ;
-- le trafic réseau ;
-- la disponibilité des serveurs ;
-- l'état des services DNS et DHCP ;
-- le fonctionnement du serveur web NGINX ;
-- les connexions et requêtes NGINX ;
-- le temps de réponse du service web ;
-- les problèmes remontés par Zabbix selon leur niveau de sévérité.
-
-
-## Architecture de supervision
-
-La supervision repose sur un serveur Zabbix dédié sous Linux.
-Les machines supervisées sont organisées en groupes afin de distinguer les différents environnements :
-
-Aegis - Windows Servers
-└── SRV-AEGIS-AD
-    └── 192.168.56.10
-
-Aegis - Linux Servers
-└── SRV-AEGIS-WEB
-    └── 192.168.56.22
-
-Zabbix servers
-└── Zabbix server
-    └── 192.168.56.24
-
-SRV-AEGIS-AD héberge notamment les rôles Active Directory, DNS et DHCP, tandis que SRV-AEGIS-WEB héberge le service web NGINX.
-Les communications de supervision avec les agents Zabbix utilisent le port TCP 10050.
-
-<img width="752" height="298" alt="Capture d&#39;écran 2026-10-02 171406" src="https://github.com/user-attachments/assets/fbc457de-d361-425f-95c4-7a5f97a31ba9" />
-
-Légende :
-Organisation des équipements supervisés par groupes d'hôtes.
-
-
-
-## Supervision des serveurs
-
-Des agents Zabbix ont été déployés sur les systèmes Windows et Linux afin de permettre la collecte régulière des métriques.
-Windows Server
-Le serveur :
-SRV-AEGIS-AD
-192.168.56.10
-
-est associé au modèle :
-Windows by Zabbix agent
-
-Il permet notamment de récupérer les informations relatives au processeur, à la mémoire, aux volumes de stockage, aux interfaces réseau et aux services Windows.
-Debian / NGINX
-Le serveur :
-SRV-AEGIS-WEB
-192.168.56.22
-
-utilise les modèles :
-Linux by Zabbix agent
-Nginx by Zabbix agent
-
-Le premier assure la supervision du système Linux tandis que le second ajoute des métriques spécifiques au serveur web NGINX.
-Le serveur Zabbix assure également sa propre supervision.
-
-<img width="845" height="417" alt="Capture d&#39;écran 2026-10-02 164711" src="https://github.com/user-attachments/assets/beefa6bf-f4f0-44d0-a708-2b984bb42fcc" />
-
-Hôtes intégrés à Zabbix et modèles de supervision associés.
-
-## Supervision de NGINX
-
-Une supervision spécifique a été mise en place pour le serveur web NGINX hébergé sur SRV-AEGIS-WEB.
-Le module stub_status de NGINX permet à Zabbix de récupérer différentes informations concernant l'activité du serveur web.
-
-La configuration permet notamment de superviser :
-Connexions actives
-Requêtes par seconde
-Temps de réponse
-État du service
-
-L'accès aux informations de statut est limité localement afin de ne pas exposer inutilement ces informations sur le réseau.
-Le modèle :
-Nginx by Zabbix agent
-
-exploite ensuite ces données afin de les intégrer à la supervision centralisée.
-
-
-## 🪟 Supervision des services Windows
-
-La découverte automatique des services Windows permet également de surveiller certains composants essentiels de SRV-AEGIS-AD.
-Deux services particulièrement importants pour l'infrastructure Aegis sont surveillés :
-DNS
-service.info["DNS",state]
-
-Le service DNS étant directement lié au fonctionnement du domaine Active Directory, son état peut ainsi être contrôlé depuis Zabbix.
-DHCP
-
-Le service DHCP est également supervisé afin de contrôler son état de fonctionnement.
-Le dashboard permet de visualiser directement leur état :
-DNS  → Running
-DHCP → Running
-
-Cela permet de distinguer la disponibilité de la machine de la disponibilité des services qu'elle héberge.
-
-<img width="876" height="253" alt="image" src="https://github.com/user-attachments/assets/dec48055-ee03-4ffb-8df6-a95d095ebbd7" />
-
-<img width="875" height="241" alt="image" src="https://github.com/user-attachments/assets/359c23c5-e40f-439f-8667-f3412e10a3e1" />
-
-
-
-
-## Tableau de bord Aegis Infrastructure Monitoring
-
-Un tableau de bord spécifique a été créé afin de centraliser les principales informations nécessaires au suivi du laboratoire.
-Il regroupe notamment :
-
-Ressources système
-
-- CPU ;
-- mémoire ;
-- stockage.
-- Réseau
-
-- trafic entrant ;
-- trafic sortant.
-
-Services
-
-- DNS ;
-- DHCP.
-
-NGINX
-- connexions actives ;
-- requêtes par seconde ;
-- temps de réponse.
-- État général
-- disponibilité des hôtes ;
-- problèmes classés par sévérité ;
-- historique de l'utilisation CPU.
-  
-Cette vue synthétique permet d'obtenir rapidement l'état général de l'infrastructure depuis une interface unique.
-
-<img width="884" height="385" alt="image" src="https://github.com/user-attachments/assets/09e6c7d1-8fe5-48c3-973f-d41380e1a1c7" />
-
-
-## Gestion des problèmes et disponibilité
-
-Zabbix permet également de centraliser les événements détectés sur l'infrastructure.
-
-Le dashboard comporte une vue :
-Alertes de l'infrastructure
-
-répartissant les problèmes selon différents niveaux de sévérité :
-
-- Désastre
-- Haut
-- Moyen
-- Avertissement
-- Information
-- Non classé
-
-Une vue de disponibilité permet en parallèle de vérifier rapidement combien d'hôtes sont actuellement accessibles.
-Dans l'état présenté, les trois systèmes supervisés sont disponibles :
-
-- 3 disponibles
-- 0 non disponible
-- 0 mixte
-- 0 inconnu
-
-Cette approche permet d'identifier rapidement une indisponibilité ou une anomalie sans devoir consulter individuellement chaque serveur.
-
-Détection des incidents
-
-Zabbix s'appuie sur des déclencheurs afin d'identifier automatiquement certaines anomalies sur les systèmes supervisés.
-Lors des tests du laboratoire, plusieurs événements ont notamment été détectés sur SRV-AEGIS-AD, tels qu'une charge CPU privilégiée élevée, une indisponibilité temporaire de l'agent Zabbix ou encore une désynchronisation de l'horloge système.
-Lorsqu'une condition revient à la normale, Zabbix enregistre automatiquement la résolution de l'incident et conserve son historique. Cette approche permet de suivre non seulement l'état actuel de l'infrastructure, mais également les anomalies survenues précédemment.
-
-
-
-## Métriques supervisées
-
-- Domaine	Métriques principales
-- CPU	Utilisation du processeur
-- Mémoire	Utilisation de la RAM
-- Stockage Utilisation des volumes
-- Réseau Trafic entrant et sortant
-- Disponibilité	État des agents et des hôtes
-- Windows	DNS, DHCP et services
-- NGINX	Connexions, requêtes et temps de réponse
-- Alertes	Classification des problèmes par sévérité
-  
-## Résultat
-
-La mise en place de Zabbix apporte une vision centralisée de l'état de l'infrastructure Aegis.
-Elle permet de surveiller plusieurs niveaux de l'environnement :
-
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/7dcb2400-793e-4f78-91a0-13c67787e70f" />
-
-## Tests et validations finales
-
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/70d1b45e-049f-4082-897a-92e8d4062081" />
-
-## Difficultés rencontrées et solutions apportées
-
-La construction d'Aegis Infra Lab ne s'est pas limitée au déploiement des différents services. Plusieurs problèmes ont été rencontrés pendant la mise en place de l'infrastructure, nécessitant des phases de diagnostic et de correction.
-Ces incidents m'ont permis de mettre en pratique une démarche de dépannage : identifier les symptômes, analyser les journaux et configurations, isoler la cause puis valider la correction.
-
-## Connexion Zabbix à MariaDB
-
-Lors de la mise en place du serveur Zabbix, le service ne parvenait pas à communiquer correctement avec sa base de données MariaDB.
-Les journaux indiquaient notamment l'erreur :
-
-Les journaux indiquaient notamment l'erreur : 
-Access denied for user 'zabbix'@'localhost'
-(using password: NO)
-
-L'analyse de la configuration a permis d'identifier un problème d'authentification entre Zabbix et MariaDB.
-La configuration de la base ainsi que les paramètres utilisés par le serveur et l'interface Web Zabbix ont été vérifiés puis corrigés.
-Après redémarrage des services, la communication avec MariaDB a été rétablie et le serveur Zabbix est devenu opérationnel.
-Compétences mobilisées : analyse de logs, MariaDB, configuration Linux et dépannage de services.
-
-## Supervision des différents systèmes
-
-La supervision devait couvrir plusieurs environnements : Windows Server, Debian Linux et NGINX.
-La principale difficulté a été de vérifier que les agents, noms d'hôtes, adresses IP et modèles Zabbix correspondaient correctement aux machines supervisées.
-Les agents Zabbix ont été configurés puis associés aux modèles adaptés :
-
-SRV-AEGIS-AD
-└── Windows by Zabbix agent
-
-SRV-AEGIS-WEB
-├── Linux by Zabbix agent
-└── Nginx by Zabbix agent
-
-Les données remontées ont ensuite été vérifiées depuis Zabbix afin de confirmer la collecte des métriques CPU, mémoire, stockage, réseau et services.
-Compétences mobilisées : supervision, agents Zabbix, templates, Windows Server et Linux.
-
-## Supervision de NGINX
-
-La supervision détaillée de NGINX nécessitait l'accès à des métriques propres au serveur Web.
-Une page stub_status a donc été configurée dans NGINX puis limitée aux accès locaux afin de ne pas exposer inutilement ces informations sur le réseau.
-Elle a ensuite été intégrée au modèle NGINX de Zabbix.
-Des tests avec curl ont permis de vérifier le fonctionnement de l'endpoint avant son exploitation par Zabbix.
-
-La supervision permet notamment d'observer :
-
-- les connexions actives ;
-- le nombre de requêtes ;
-- les connexions traitées ;
-- le temps de réponse ;
-- l'état du service NGINX.
-  
-Compétences mobilisées : NGINX, Linux, HTTP, contrôle d'accès et supervision applicative.
-
-## Construction du tableau de bord Zabbix
-
-Les données collectées par Zabbix étaient nombreuses et devaient être organisées afin d'obtenir une vue synthétique de l'infrastructure.
-Plusieurs widgets ont été configurés pour présenter les informations les plus importantes :
-
-- utilisation CPU ;
-- mémoire ;
-- stockage ;
-- trafic réseau ;
-- connexions et requêtes NGINX ;
-- temps de réponse ;
-- état des services DNS et DHCP ;
-- disponibilité des hôtes ;
-- incidents détectés.
-  
-Certaines métriques ont nécessité des ajustements, notamment pour sélectionner les éléments exprimés en pourcentage plutôt que leurs valeurs brutes.
-Le résultat est un tableau de bord centralisé permettant d'obtenir rapidement l'état général de l'infrastructure Aegis.
-
-Compétences mobilisées : exploitation de métriques, dashboards, supervision et analyse de performances.
-
-## Problème réseau avec OPNsense
-
-Lors des tests d'OPNsense, le démarrage du pare-feu provoquait une perte de connectivité Internet sur plusieurs machines virtuelles.
-L'analyse de la configuration a montré que les interfaces WAN et LAN étaient initialement présentes sur le même segment réseau, ce qui créait une architecture incorrecte pour un équipement chargé d'assurer le routage.
-
-La configuration réseau de VirtualBox a été revue afin de séparer les rôles :
-
-WAN
-└── NAT VirtualBox
-
-LAN
-└── Réseau Aegis
-    └── 192.168.56.0/24
-
-Le changement des cartes réseau virtuelles a également nécessité une réaffectation des interfaces dans OPNsense.
-Cet incident a permis de mieux comprendre l'importance de la séparation entre réseau externe et réseau interne lors du déploiement d'un pare-feu.
-Compétences mobilisées : VirtualBox, OPNsense, adressage IP, routage et diagnostic réseau.
-
-## Mise en place du filtrage OPNsense
-
-Afin de rendre les règles plus lisibles et maintenables, des alias ont été utilisés pour représenter les principaux serveurs et services :
-
-SRV_AD       → 192.168.56.10
-SRV_WEB      → 192.168.56.22
-SRV_ZBX      → 192.168.56.24
-AEGIS_SERVERS → ensemble des serveurs
-WEB_PORTS    → 80, 443
-
-Une règle dédiée a notamment été définie pour contrôler les communications HTTP/HTTPS vers le serveur NGINX.
-L'ordre d'évaluation des règles a également dû être pris en compte, OPNsense appliquant le premier comportement correspondant au trafic rencontré.
-Cette étape a permis de travailler sur la logique de moindre privilège et sur la structuration d'une politique de filtrage.
-Compétences mobilisées : firewall, TCP/IP, alias, filtrage réseau et journalisation.
-
-## Ce que ces incidents m'ont apporté
-
-Les difficultés rencontrées pendant le projet ont constitué une partie importante de l'apprentissage.
-Elles m'ont amené à adopter une démarche de résolution structurée :
-Symptôme
-   ↓
-Collecte d'informations
-   ↓
-Analyse des logs / configurations
-   ↓
-Identification de la cause
-   ↓
-Correction
-   ↓
-Test et validation
-
-Au-delà du déploiement des technologies, Aegis Infra Lab m'a ainsi permis de travailler sur une compétence essentielle en administration systèmes et réseaux : diagnostiquer un dysfonctionnement et rechercher une solution adaptée sans compromettre le reste de l'infrastructure.
-
+---
 
 ## Compétences mises en pratique
 
-La réalisation d'Aegis Infra Lab m'a permis de mobiliser différentes compétences en administration systèmes, réseaux, supervision et sécurité au sein d'un même environnement.
-
-| Domaine | Compétences mises en pratique |
+| Domaine | Compétences |
 |---|---|
-| 🪟 **Windows Server** | Windows Server 2022, Active Directory Domain Services, gestion du domaine `aegis.local`, DNS, DHCP |
-| 🐧 **Linux** | Administration Debian 12, gestion des services et configuration réseau |
-| 🌐 **Web** | NGINX, virtual host, redirection HTTP → HTTPS, TLS 1.2/1.3, authentification HTTP Basic |
-| 📊 **Supervision** | Zabbix Server, Zabbix Agent, templates, métriques, déclencheurs, supervision Windows/Linux/NGINX et tableaux de bord |
-| 🔥 **Sécurité réseau** | OPNsense, interfaces WAN/LAN, règles de pare-feu, alias, filtrage et journalisation |
-| 🌍 **Réseau** | TCP/IP, adressage IPv4, DNS, DHCP, ports et analyse des flux |
-| 💻 **Virtualisation** | Déploiement et interconnexion de machines virtuelles avec VirtualBox |
-| 🛠️ **Troubleshooting** | Analyse de logs, diagnostic de services, résolution de problèmes réseau et validation des corrections |
+| 🪟 Windows Server | Windows Server 2022, AD DS, domaine `aegis.local`, DNS, DHCP, GPO, Sauvegarde Windows Server |
+| 🐧 Linux | Debian 12, services systemd, configuration réseau, timers |
+| 🌐 Web | NGINX, virtual host, redirection HTTP → HTTPS, TLS 1.2 / 1.3, authentification HTTP Basic |
+| 🔐 PKI | Autorité de certification interne, signature de certificat, chaîne de confiance |
+| 📊 Supervision | Zabbix server et agents, modèles, déclencheurs, tableaux de bord |
+| 🔥 Sécurité réseau | OPNsense, WAN / LAN, règles, alias, filtrage, journalisation |
+| 🌍 Réseau | TCP/IP, adressage IPv4, DNS, DHCP, ports, analyse des flux |
+| 💻 Virtualisation | VirtualBox, interconnexion de machines virtuelles |
+| ⚙️ Automatisation | PowerShell (Active Directory, tests), Bash |
+| 🛠️ Dépannage | Analyse de journaux, diagnostic de services et du réseau, validation des corrections |
 
-Le projet m'a également permis de travailler sur l'interaction entre plusieurs technologies, plutôt que de les utiliser indépendamment.
-Par exemple, le serveur Windows fournit les services d'infrastructure, NGINX héberge le service Web, Zabbix centralise leur supervision et OPNsense intervient dans le contrôle des communications réseau.
+Le projet fait **travailler les briques ensemble** : Windows fournit l'identité et le DNS, NGINX le service web, Zabbix la visibilité et OPNsense le contrôle des flux.
 
-## Évolutions futures
+---
 
-La première version d'Aegis Infra Lab constitue une infrastructure fonctionnelle permettant de reproduire plusieurs services présents dans un environnement professionnel.
-Le laboratoire pourra cependant continuer à évoluer afin d'aborder des architectures et problématiques plus avancées.
-Parmi les évolutions envisagées :
+## Contenu du dépôt
 
-- Segmentation réseau par VLAN afin d'isoler les utilisateurs, serveurs, services et outils d'administration ;
-- serveur de sauvegarde dédié avec définition et test d'une politique de sauvegarde/restauration ;
-- automatisation avec Ansible pour déployer et maintenir certaines configurations ;
-- durcissement des systèmes Windows et Linux en appliquant des recommandations de sécurité supplémentaires ;
-- supervision d'OPNsense afin d'intégrer également le pare-feu au monitoring centralisé ;
-- centralisation et analyse des journaux avec une solution de type SIEM ;
-- développement de nouveaux scénarios de détection et simulation d'incidents.
-  
-Ces éléments représentent des pistes d'évolution et ne font pas partie du périmètre réalisé dans cette première version.
-L'objectif est de conserver Aegis comme un laboratoire évolutif pouvant accompagner ma progression en administration systèmes, réseaux et cybersécurité.
+```
+Aegis-Infra-Lab/
+├── README.md
+├── .github/workflows/qualite.yml       # contrôle qualité automatique (ShellCheck, PSScriptAnalyzer, nginx -t)
+├── scripts/
+│   ├── windows/
+│   │   ├── New-AegisAD.ps1             # OU, groupes et comptes Active Directory
+│   │   └── Test-AegisInfra.ps1         # tests de validation depuis le poste client
+│   └── linux/
+│       ├── aegis-ca.sh                 # autorité interne et certificat du portail
+│       └── aegis-status.sh             # page d'état des services
+├── config/
+│   ├── nginx/aegis-portal.conf         # HTTPS, redirection, zone admin, stub_status local
+│   └── systemd/                        # service et timer de la page d'état
+└── docs/
+    ├── architecture.md                 # schéma, machines, adressage, couches de sécurité
+    ├── regles-pare-feu.md              # alias et règles OPNsense
+    ├── incidents.md                    # 5 incidents : cause, correction, résultat
+    ├── procedures/                     # 5 fiches d'exploitation
+    └── BILAN.md                        # bilan de la V1
+```
 
-🏁 Conclusion
+Aucune clé privée, aucun mot de passe et aucun fichier d'authentification ne sont publiés (voir `.gitignore`).
 
-Aegis Infra Lab a été créé dans le but de reproduire, à mon échelle, une infrastructure proche de celle que l'on peut retrouver dans une PME et de continuer à pratiquer en dehors d'un environnement professionnel.
+---
 
-La réalisation du laboratoire m'a amené à déployer et faire communiquer plusieurs briques complémentaires : Active Directory, DNS, DHCP, serveur Web NGINX sécurisé en HTTPS, supervision Zabbix et pare-feu OPNsense, le tout au sein d'un environnement virtualisé.
+## Évolutions et conclusion
 
-Au-delà de l'installation des différents services, le projet m'a surtout permis de travailler sur leur intégration, leur supervision, leur sécurisation et le diagnostic des problèmes rencontrés pendant leur mise en place.
+### V2 envisagée
 
-Les différents incidents rencontrés m'ont également obligé à rechercher les causes des dysfonctionnements, analyser les configurations et les journaux, effectuer des corrections puis vérifier leur fonctionnement.
+- Segmentation en zones et VLAN (Utilisateurs, Infrastructure, Services, Supervision, Sauvegarde)
+- Serveur de sauvegarde dédié et politique de rétention
+- Automatisation Ansible (travaillée dans [Borealis](https://github.com/kieferalexandre1-creator/Borealis-Linux-Lab))
+- Durcissement Windows et Linux selon des référentiels de sécurité
+- Supervision d'OPNsense dans Zabbix
+- Centralisation des journaux (SIEM) et scénarios de détection
 
-Cette première version constitue ainsi une base sur laquelle je pourrai continuer à expérimenter de nouvelles technologies et approfondir progressivement les aspects liés à la sécurité, l'automatisation et l'administration d'infrastructures.
+Ces pistes ne font pas partie du périmètre réalisé dans la V1.
 
-Aegis Infra Lab V1 — Infrastructure déployée, sécurisée, supervisée et documentée. ✅
+### Conclusion
+
+Aegis reproduit, à mon échelle, l'infrastructure d'une PME : Active Directory, DNS, DHCP, GPO, web en HTTPS, supervision et pare-feu, dans un environnement virtualisé. Au-delà de l'installation, le projet m'a surtout fait travailler l'**intégration**, la **sécurisation**, la **supervision** et le **diagnostic** : rechercher la cause d'un dysfonctionnement, corriger, puis le prouver par un test.
+
+**Aegis Infra Lab V1 · infrastructure déployée, sécurisée, supervisée et documentée ✅**

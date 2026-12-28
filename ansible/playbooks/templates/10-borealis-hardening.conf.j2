@@ -1,0 +1,11 @@
+# {{ ansible_managed }}
+# Durcissement SSH Borealis (chapitre 4), déployé par Ansible
+Port {{ borealis_ssh_port }}
+PermitRootLogin no
+MaxAuthTries 3
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+X11Forwarding no
+LoginGraceTime 30
+AllowGroups borealis-admin

@@ -1,0 +1,63 @@
+---
+# Déploie les scripts d'exploitation sur chaque serveur et planifie leur exécution
+- name: Scripts d'exploitation et tâches planifiées
+  hosts: borealis
+  vars:
+    borealis_scripts_dir: /opt/borealis/scripts
+  tasks:
+    - name: Créer le dossier des scripts
+      ansible.builtin.file:
+        path: "{{ borealis_scripts_dir }}"
+        state: directory
+        owner: root
+        group: borealis-admin
+        mode: "0750"
+
+    - name: Copier les scripts
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../../scripts/{{ item }}"
+        dest: "{{ borealis_scripts_dir }}/{{ item }}"
+        owner: root
+        group: borealis-admin
+        mode: "0750"
+      loop:
+        - monitoring.sh
+        - backup.sh
+        - audit-comptes.sh
+
+    - name: Supervision toutes les 6 heures
+      ansible.builtin.cron:
+        name: borealis-monitoring
+        minute: "0"
+        hour: "*/6"
+        job: "{{ borealis_scripts_dir }}/monitoring.sh >> /var/log/borealis-monitoring.log 2>&1"
+
+    - name: Sauvegarde chaque nuit à 2 h
+      ansible.builtin.cron:
+        name: borealis-backup
+        minute: "0"
+        hour: "2"
+        job: "{{ borealis_scripts_dir }}/backup.sh >> /var/log/borealis-backup.log 2>&1"
+
+    - name: Audit des comptes chaque lundi à 8 h
+      ansible.builtin.cron:
+        name: borealis-audit-comptes
+        minute: "0"
+        hour: "8"
+        weekday: "1"
+        job: "{{ borealis_scripts_dir }}/audit-comptes.sh >> /var/log/borealis-audit.log 2>&1"
+
+    - name: Rotation des journaux des scripts
+      ansible.builtin.copy:
+        dest: /etc/logrotate.d/borealis
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          /var/log/borealis-*.log {
+              weekly
+              rotate 8
+              compress
+              missingok
+              notifempty
+          }
