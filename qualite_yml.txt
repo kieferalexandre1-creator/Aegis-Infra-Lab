@@ -1,0 +1,42 @@
+# Contrôle qualité automatique des scripts à chaque modification du dépôt
+name: Qualité du code
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  bash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck (scripts Linux)
+        run: shellcheck scripts/linux/*.sh
+
+  powershell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PSScriptAnalyzer (scripts Windows)
+        shell: pwsh
+        run: |
+          if (-not (Get-Module -ListAvailable PSScriptAnalyzer)) {
+            Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          }
+          $r = Invoke-ScriptAnalyzer -Path scripts/windows -Recurse -Severity Error
+          $r | Format-Table -AutoSize
+          if ($r) { exit 1 }
+
+  nginx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test de la configuration NGINX
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq nginx openssl
+          sudo mkdir -p /etc/nginx/ssl /var/www/aegis
+          sudo openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=web.aegis.local" \
+            -keyout /etc/nginx/ssl/web.aegis.local.key -out /etc/nginx/ssl/web.aegis.local.crt
+          sudo touch /etc/nginx/.htpasswd-aegis
+          sudo cp config/nginx/aegis-portal.conf /etc/nginx/conf.d/aegis-portal.conf
+          sudo nginx -t

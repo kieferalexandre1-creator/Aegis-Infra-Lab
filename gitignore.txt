@@ -1,0 +1,10 @@
+# Secrets : ne jamais publier
+*.key
+*.pem
+*.pfx
+*.csr
+.htpasswd*
+aegis-ca/
+# Divers
+*.log
+Thumbs.db
