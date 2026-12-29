@@ -1,6 +1,0 @@
----
-# Chapitre 8 : service web conteneurisé sur BOREALIS-SRV02
-borealis_web_port: 8080
-borealis_web_bind: "{{ ansible_host }}"          # publié uniquement sur l'IP du lab, pas sur 0.0.0.0
-borealis_web_image: nginxinc/nginx-unprivileged:stable-alpine
-borealis_web_root: /srv/borealis/web/site
