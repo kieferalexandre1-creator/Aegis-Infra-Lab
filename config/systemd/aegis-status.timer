@@ -1,0 +1,10 @@
+[Unit]
+Description=Aegis Infra Lab - mise à jour de la page d'état toutes les 5 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
